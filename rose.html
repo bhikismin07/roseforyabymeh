@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>A Rose For You 🌹</title>
+
+<style>
+
+/* ===============================
+   THEME (customize here)
+================================ */
+
+:root{
+  --bg1:#0f1020;
+  --bg2:#2b1a3a;
+
+  --rose-main:#d81b60;
+  --rose-dark:#9c0d3f;
+  --rose-light:#ff5c8a;
+
+  --text:#ffffff;
+}
+
+/* =============================== */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI",system-ui,sans-serif;
+}
+
+body{
+  height:100vh;
+  background:linear-gradient(160deg,var(--bg1),var(--bg2));
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  color:var(--text);
+}
+
+/* center container */
+
+.wrapper{
+  text-align:center;
+  position:relative;
+}
+
+/* message */
+
+.message{
+  margin-top:30px;
+  font-size:28px;
+  letter-spacing:.5px;
+  opacity:0;
+  animation:fadeIn 2s ease 3s forwards;
+}
+
+/* smooth fade */
+
+@keyframes fadeIn{
+  to{opacity:1}
+}
+
+/* ===============================
+   ROSE ANIMATION
+================================ */
+
+.rose{
+  width:260px;
+  transform-origin:center bottom;
+  animation:grow 1.6s ease-out forwards;
+}
+
+/* rose grows from bottom */
+
+@keyframes grow{
+  from{
+    transform:scale(0) translateY(200px);
+    opacity:0;
+  }
+  to{
+    transform:scale(1) translateY(0);
+    opacity:1;
+  }
+}
+
+/* petals bloom */
+
+.petal{
+  transform-origin:center;
+  animation:bloom 2s ease forwards;
+}
+
+.petal:nth-child(1){animation-delay:.4s}
+.petal:nth-child(2){animation-delay:.6s}
+.petal:nth-child(3){animation-delay:.8s}
+.petal:nth-child(4){animation-delay:1s}
+.petal:nth-child(5){animation-delay:1.2s}
+
+@keyframes bloom{
+  from{transform:scale(.2);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+/* soft glow */
+
+.glow{
+  filter:drop-shadow(0 0 25px rgba(255,80,130,.6));
+}
+
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- SVG ROSE (professional & scalable) -->
+  <svg class="rose glow" viewBox="0 0 200 260">
+
+    <!-- stem -->
+    <rect x="96" y="110" width="8" height="130" fill="#2e7d32" rx="4"/>
+
+    <!-- leaves -->
+    <ellipse cx="75" cy="160" rx="28" ry="14" fill="#388e3c" transform="rotate(-25 75 160)"/>
+    <ellipse cx="125" cy="185" rx="28" ry="14" fill="#388e3c" transform="rotate(25 125 185)"/>
+
+    <!-- petals -->
+    <g fill="var(--rose-main)">
+      <ellipse class="petal" cx="100" cy="90" rx="55" ry="45"/>
+      <ellipse class="petal" cx="75" cy="75" rx="40" ry="35" fill="var(--rose-dark)"/>
+      <ellipse class="petal" cx="125" cy="75" rx="40" ry="35" fill="var(--rose-dark)"/>
+      <ellipse class="petal" cx="100" cy="60" rx="35" ry="30" fill="var(--rose-light)"/>
+      <ellipse class="petal" cx="100" cy="90" rx="20" ry="18" fill="white" opacity=".25"/>
+    </g>
+
+  </svg>
+
+  <div class="message">
+    This rose is for you ❤️<br>
+    
+  </div>
+
+</div>
+
+</body>
+</html>
